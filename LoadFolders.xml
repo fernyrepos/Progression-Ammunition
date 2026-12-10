@@ -23,6 +23,7 @@
     <li IfModActive="vanillaexpanded.skills">Mods and Shit/VSE</li>
     <li IfModActive="VanillaExpanded.VWE">Mods and Shit/VWE</li>
     <li IfModActive="VanillaExpanded.VWEHW">Mods and Shit/VWEHW</li>
+    <li IfModActive="veterano.mythicages.megafaunabestiary">Mods and Shit/Megafauna Bestiary</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods and Shit/Vehicle Framework</li>
     <li IfModActive="tug.SatyrFaun.Expanded,Rooboid.SatyrFaun.Expanded">Mods and Shit/Roo SFE</li>
   </v1.6>
