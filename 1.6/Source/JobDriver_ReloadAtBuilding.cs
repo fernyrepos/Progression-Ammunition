@@ -9,9 +9,11 @@ namespace ProgressionAmmunition
     public class JobDriver_ReloadAtBuilding : JobDriver
     {
         private const TargetIndex BuildingInd = TargetIndex.A;
+        private const TargetIndex WeaponInd = TargetIndex.B;
         private const int BaseReloadTicks = 300;
 
         private Building_AmmoRecharger Recharger => (Building_AmmoRecharger)job.GetTarget(BuildingInd).Thing;
+        private ThingWithComps Weapon => job.GetTarget(WeaponInd).Thing as ThingWithComps ?? pawn.equipment?.Primary;
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
@@ -23,7 +25,7 @@ namespace ProgressionAmmunition
             this.FailOnDespawnedNullOrForbidden(BuildingInd);
             this.FailOn(() =>
             {
-                var comp = pawn.equipment?.Primary?.TryGetComp<CompAmmo>();
+                var comp = Weapon?.TryGetComp<CompAmmo>();
                 return comp == null || !Recharger.CanRecharge(comp);
             });
 
@@ -38,7 +40,7 @@ namespace ProgressionAmmunition
 
             yield return Toils_General.Do(() =>
             {
-                var comp = pawn.equipment.Primary.TryGetComp<CompAmmo>();
+                var comp = Weapon.TryGetComp<CompAmmo>();
                 comp.RefillAmmo();
                 comp.PlayReloadSound(pawn);
                 Recharger.ConsumeAmmoRefill();

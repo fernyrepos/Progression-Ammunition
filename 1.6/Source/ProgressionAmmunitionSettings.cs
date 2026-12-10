@@ -12,6 +12,7 @@ namespace ProgressionAmmunition
         public bool refillBuildingsAreInfinite = true;
         public bool weaponChargersAreInfinite = true;
         public bool autoRefillWithConsumable = false;
+        public bool autoReloadInventoryWeapons = true;
         public bool addRefillBuildingsToScenarios = true;
         public int baselineMaxAmmo = 30;
         public bool scaleMaxAmmoByBurstShotCount = true;
@@ -34,6 +35,7 @@ namespace ProgressionAmmunition
             Scribe_Values.Look(ref refillBuildingsAreInfinite, "refillBuildingsAreInfinite", true);
             Scribe_Values.Look(ref weaponChargersAreInfinite, "weaponChargersAreInfinite", true);
             Scribe_Values.Look(ref autoRefillWithConsumable, "autoRefillWithConsumable", false);
+            Scribe_Values.Look(ref autoReloadInventoryWeapons, "autoReloadInventoryWeapons", true);
             Scribe_Values.Look(ref addRefillBuildingsToScenarios, "addRefillBuildingsToScenarios", true);
             Scribe_Values.Look(ref baselineMaxAmmo, "baselineMaxAmmo", 30);
             Scribe_Values.Look(ref scaleMaxAmmoByBurstShotCount, "scaleMaxAmmoByBurstShotCount", true);

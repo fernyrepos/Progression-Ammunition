@@ -11,6 +11,8 @@
   <PA_RefillBuildingsAreInfiniteDesc>If disabled, refill buildings have limited amount of refills, and need to be restocked using craftable refill packs of the corresponding ammo type.</PA_RefillBuildingsAreInfiniteDesc>
   <PA_WeaponChargersAreInfinite>Weapon chargers have infinite refills</PA_WeaponChargersAreInfinite>
   <PA_AutoRefillWithConsumable>Automatically use refill packs</PA_AutoRefillWithConsumable>
+  <PA_AutoReloadInventoryWeapons>Automatically reload inventory weapons</PA_AutoReloadInventoryWeapons>
+  <PA_AutoReloadInventoryWeaponsDesc>When enabled, pawns will automatically reload weapons in their inventory when their ammo falls below the weapon's reload threshold.</PA_AutoReloadInventoryWeaponsDesc>
   <PA_AddRefillBuildingsToScenarios>Automatically add refill buildings to scenarios</PA_AddRefillBuildingsToScenarios>
   <PA_AddRefillBuildingsToScenariosDesc>Scenarios that start you with ranged weapons also give you one uninstalled refill building for each ammo type those weapons use.</PA_AddRefillBuildingsToScenariosDesc>
   <PA_BaselineMaxAmmo>Baseline maximum ammunition carry: {0}</PA_BaselineMaxAmmo>

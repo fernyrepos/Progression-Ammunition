@@ -261,7 +261,7 @@
   <!-- VWE Automatic Pistol -->
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>Vanilla Weapons Expanded</li>
+      <li>Vanilla Weapons Expanded - Quickdraw</li>
     </mods>
     <match Class="PatchOperationSequence">
       <operations>

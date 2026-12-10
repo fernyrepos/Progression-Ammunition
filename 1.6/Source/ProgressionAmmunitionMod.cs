@@ -47,6 +47,7 @@ namespace ProgressionAmmunition
                 listing.CheckboxLabeled("PA_WeaponChargersAreInfinite".Translate(), ref settings.weaponChargersAreInfinite);
             }
             listing.CheckboxLabeled("PA_AutoRefillWithConsumable".Translate(), ref settings.autoRefillWithConsumable);
+            listing.CheckboxLabeled("PA_AutoReloadInventoryWeapons".Translate(), ref settings.autoReloadInventoryWeapons, "PA_AutoReloadInventoryWeaponsDesc".Translate());
             listing.Gap();
             listing.CheckboxLabeled("PA_AddRefillBuildingsToScenarios".Translate(), ref settings.addRefillBuildingsToScenarios, "PA_AddRefillBuildingsToScenariosDesc".Translate());
             listing.GapLine();

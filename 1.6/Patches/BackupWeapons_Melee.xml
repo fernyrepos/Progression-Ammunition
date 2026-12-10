@@ -344,7 +344,7 @@
   <!-- VWE Shiv -->
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>Vanilla Weapons Expanded</li>
+      <li>Vanilla Weapons Expanded - Tribal</li>
     </mods>
     <match Class="PatchOperationSequence">
       <operations>

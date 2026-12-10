@@ -24,7 +24,12 @@ namespace ProgressionAmmunition
             var recharger = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForGroup(ThingRequestGroup.BuildingArtificial), PathEndMode.Touch, TraverseParms.For(pawn), 9999f, t => t is Building_AmmoRecharger b && b.IsForbidden(pawn) is false && b.CanRecharge(comp) && pawn.CanReserve(b));
             if (recharger == null) return null;
 
-            return JobMaker.MakeJob(DefsOf.PA_ReloadAtBuilding, recharger);
+            Job job = JobMaker.MakeJob(DefsOf.PA_ReloadAtBuilding, recharger);
+            if (comp.parent != pawn.equipment?.Primary)
+            {
+                job.SetTarget(TargetIndex.B, comp.parent);
+            }
+            return job;
         }
 
         private static CompAmmo AmmoToReload(Pawn pawn)
@@ -37,18 +42,41 @@ namespace ProgressionAmmunition
                 return null;
             }
 
-            var comp = pawn.equipment?.Primary?.TryGetComp<CompAmmo>();
-            if (comp == null || comp.CurAmmo >= comp.MaxAmmo)
+            CompAmmo primaryComp = pawn.equipment?.Primary?.TryGetComp<CompAmmo>();
+            if (NeedsReload(primaryComp))
+            {
+                return primaryComp;
+            }
+
+            if (ProgressionAmmunitionMod.settings.autoReloadInventoryWeapons is false)
             {
                 return null;
             }
 
-            if ((float)comp.CurAmmo / comp.MaxAmmo > comp.autoReloadThreshold)
+            ThingOwner<Thing> inventory = pawn.inventory?.innerContainer;
+            if (inventory == null)
             {
                 return null;
             }
 
-            return comp;
+            foreach (Thing item in inventory)
+            {
+                if (item.def.IsWeapon && item is ThingWithComps weapon)
+                {
+                    CompAmmo comp = weapon.TryGetComp<CompAmmo>();
+                    if (NeedsReload(comp))
+                    {
+                        return comp;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private static bool NeedsReload(CompAmmo comp)
+        {
+            return comp != null && comp.CurAmmo < comp.MaxAmmo && (float)comp.CurAmmo / comp.MaxAmmo <= comp.autoReloadThreshold;
         }
     }
 }
